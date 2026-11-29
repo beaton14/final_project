@@ -257,6 +257,27 @@ def emotion_detector(text_to_analyze):
 	from emotion_detection import emotion_detector
 emotion_detector("I am so happy I am doing this")
 
+import json
+
+# Keep your existing code that sends the request and sets `response` here.
+
+result = json.loads(response.text)
+emotions = result["emotionPredictions"][0]["emotion"]
+
+dominant_emotion = max(
+    ["anger", "disgust", "fear", "joy", "sadness"],
+    key=lambda name: emotions[name]
+)
+
+return {
+    "anger": emotions["anger"],
+    "disgust": emotions["disgust"],
+    "fear": emotions["fear"],
+    "joy": emotions["joy"],
+    "sadness": emotions["sadness"],
+    "dominant_emotion": dominant_emotion,
+}
+
 
         return "The given text has been identified as {} with a score of {}.".format(label.split('_')[1], score)
 python3.11 -m pip install pylint 
